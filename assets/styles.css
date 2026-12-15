@@ -267,3 +267,6 @@ button, a { -webkit-tap-highlight-color: rgba(143,179,217,.25); }
   .ticker-head { padding-right: 12px; }
   .ticker-note { text-align: left; }
 }
+.ticker--tv .ticker-view { -webkit-mask-image: none; mask-image: none; min-height: 46px; }
+.ticker--tv .tradingview-widget-container { width: 100%; }
+.ticker-note a { color: var(--senal); }

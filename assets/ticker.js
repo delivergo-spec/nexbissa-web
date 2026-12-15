@@ -1,5 +1,6 @@
 /* NEXBISSA — Cinta de referencias de mercado bajo la cabecera.
-   Lee cotizaciones.php (series públicas EIA y FMI vía FRED). Si no hay datos, no se muestra nada. */
+   Principal: widget «Ticker Tape» de TradingView (tiempo real o breve retraso; su marca debe quedar visible).
+   Respaldo, si TradingView no carga: cotizaciones.php (series públicas EIA y FMI vía FRED). */
 (function () {
   var script = document.currentScript;
   var base = script ? script.src.replace(/assets\/ticker\.js.*$/, '') : '/';
@@ -15,6 +16,35 @@
   function fecha(f) { var p = f.split('-'); return p[2] + '/' + p[1]; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
+  var TV = [
+    ['TVC:UKOIL', 'Brent'], ['TVC:USOIL', 'WTI'], ['OANDA:NATGASUSD', { es: 'Gas natural', en: 'Natural gas', pt: 'Gás natural' }],
+    ['OANDA:XCUUSD', { es: 'Cobre', en: 'Copper', pt: 'Cobre' }], ['TVC:GOLD', { es: 'Oro', en: 'Gold', pt: 'Ouro' }], ['TVC:SILVER', { es: 'Plata', en: 'Silver', pt: 'Prata' }],
+    ['FX:EURUSD', 'EUR/USD'], ['FX_IDC:USDBRL', 'USD/BRL']
+  ];
+  var TVN = { es: 'Cotizaciones en tiempo real o con breve retraso, de TradingView · información orientativa, no es una oferta', en: 'Real-time or slightly delayed quotes by TradingView · for information only, not an offer', pt: 'Cotações em tempo real ou com pequeno atraso, da TradingView · informação orientativa, não é uma oferta' }[lang];
+  function barra(nota) {
+    var header = document.querySelector('.header'); if (!header) return null;
+    var bar = el('div', 'ticker'); bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T.t);
+    var head = el('div', 'ticker-head'); head.appendChild(el('span', 'ticker-dot')); head.appendChild(el('span', null, T.t));
+    var view = el('div', 'ticker-view');
+    var wrap = el('div', 'ticker-wrap'); wrap.appendChild(head); wrap.appendChild(view);
+    bar.appendChild(wrap); bar.appendChild(el('p', 'ticker-note', nota));
+    header.insertAdjacentElement('afterend', bar);
+    return { bar: bar, view: view };
+  }
+  var b = barra(TVN); if (!b) return;
+  b.bar.classList.add('ticker--tv');
+  var box = el('div', 'tradingview-widget-container'); box.appendChild(el('div', 'tradingview-widget-container__widget'));
+  var s = document.createElement('script'); s.async = true; s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+  s.text = JSON.stringify({ symbols: TV.map(function (x) { return { proName: x[0], title: typeof x[1] === 'string' ? x[1] : x[1][lang] }; }),
+    showSymbolLogo: false, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: { es: 'es', en: 'en', pt: 'br' }[lang] });
+  s.onerror = function () { b.bar.parentNode.removeChild(b.bar); eia(); };
+  box.appendChild(s); b.view.appendChild(box);
+  var note = b.bar.querySelector('.ticker-note'); note.textContent = TVN + ' · ';
+  var a = el('a', null, 'TradingView'); a.href = 'https://www.tradingview.com/'; a.rel = 'noopener nofollow'; a.target = '_blank'; note.appendChild(a);
+  return;
+
+  function eia() {
   fetch(base + 'cotizaciones.php', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.items || !d.items.length) return;
     var header = document.querySelector('.header'); if (!header) return;
@@ -46,4 +76,5 @@
     header.insertAdjacentElement('afterend', bar);
     track.style.animationDuration = Math.max(30, d.items.length * 6) + 's';
   }).catch(function () {});
+  }
 })();
