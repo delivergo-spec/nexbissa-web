@@ -1,10 +1,11 @@
 <?php
-/* NEXBISSA — Operaciones (solo administración). v1.1 · 15/12/2026
+/* NEXBISSA — Operaciones (solo administración). v1.2 · 15/12/2026
  * Amplía cada expediente, sin tocar lo existente, con: naturaleza (inversión, operación comercial, alianza), subtipo, origen (demanda/oferta),
  * necesidades, ficha de commodity con estado de verificación y fuente por dato, entregas hijas (volumen, valor, honorario devengado/cobrado)
  * y un panel que separa el valor de las operaciones de los ingresos de NEXBISSA.
  * Datos: claves nuevas dentro de cada proyecto de area.json (nx_modificar). Lo que no tiene naturaleza se lee como «inversión». */
 require __DIR__ . '/../privado/area/nucleo.php';
+require __DIR__ . '/../privado/area/mercado.php';
 $u = nx_exigir(true);
 
 const OP_NAT = ['inversion' => 'Inversión', 'comercial' => 'Operación comercial', 'alianza' => 'Alianza estratégica'];
@@ -96,15 +97,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && nx_csrf_ok()) {
     header('Location: operaciones.php?p=' . rawurlencode($pid) . '&ok=2', true, 303); exit;
   }
   if ($acc === 'rfq' && isset($P[$pid])) {
-    nx_modificar('area', function (&$d) use ($pid) {
+    $R = ['ref_nombre' => nx_post('ref_nombre', 80), 'ref_precio' => nx_post('ref_precio', 30),
+      'ref_fecha' => preg_match('/^\d{4}-\d{2}-\d{2}$/', nx_post('ref_fecha', 10)) ? nx_post('ref_fecha', 10) : '', 'ref_fuente' => nx_post('ref_fuente', 200),
+      'unidad' => nx_post('unidad', 20) ?: 'USD/bbl', 'volumen' => nx_post('volumen', 30), 'hon_unidad' => nx_post('hon_unidad', 30),
+      'umbral_m' => nx_post('umbral_m', 6) ?: '1', 'umbral_s' => nx_post('umbral_s', 6) ?: '8', 'estado' => nx_post('rfq_estado', 20) ?: 'abierta',
+      'ref_serie' => isset(NX_MERCADO[nx_post('ref_serie', 20)]) ? nx_post('ref_serie', 20) : '', 'ref_dias' => in_array(nx_post('ref_dias', 3), ['1', '5', '10', '20'], true) ? nx_post('ref_dias', 3) : '5'];
+    $avisoRef = '';
+    if ($R['ref_serie'] !== '') {
+      // La referencia se calcula sola: promedio de las últimas N observaciones hasta la fecha indicada (o las más recientes).
+      $c = NX_MERCADO[$R['ref_serie']]; nx_mercado_actualizar($R['ref_serie']);
+      $v = nx_mercado_valor($R['ref_serie'], $R['ref_fecha'], $c[4] === 'm' ? 1 : (int) $R['ref_dias']);
+      if ($v) {
+        $f = 1.0; $un = $c[3];
+        if (!empty($c[7]) && $R['unidad'] === $c[7][0]) { $f = $c[7][1]; $un = $c[7][0]; }
+        if ($R['unidad'] !== $un) $R['unidad'] = $un;
+        $R['ref_precio'] = number_format($v['valor'] * $f, 2, ',', '.');
+        $R['ref_nombre'] = $c[0];
+        $R['ref_fuente'] = $c[5] . ($c[1] === 'FRED' ? ' (serie ' . $c[2] . ')' : ', registro manual') . ' · ' . ($v['n'] > 1 ? 'promedio de ' . $v['n'] . ' datos del ' . nx_fecha($v['desde']) . ' al ' . nx_fecha($v['hasta']) : 'dato del ' . nx_fecha($v['hasta'])) . ($f !== 1.0 ? ' · ' . $c[7][2] : '');
+        if ($R['ref_fecha'] === '') $R['ref_fecha'] = $v['hasta'];
+      } else $avisoRef = '&aviso=1';
+    }
+    nx_modificar('area', function (&$d) use ($pid, $R) {
       if (!isset($d['proyectos'][$pid])) return;
-      $d['proyectos'][$pid]['rfq'] = ['ref_nombre' => nx_post('ref_nombre', 80), 'ref_precio' => nx_post('ref_precio', 30),
-        'ref_fecha' => preg_match('/^\d{4}-\d{2}-\d{2}$/', nx_post('ref_fecha', 10)) ? nx_post('ref_fecha', 10) : '', 'ref_fuente' => nx_post('ref_fuente', 200),
-        'unidad' => nx_post('unidad', 20) ?: 'USD/bbl', 'volumen' => nx_post('volumen', 30), 'hon_unidad' => nx_post('hon_unidad', 30),
-        'umbral_m' => nx_post('umbral_m', 6) ?: '1', 'umbral_s' => nx_post('umbral_s', 6) ?: '8', 'estado' => nx_post('rfq_estado', 20) ?: 'abierta'];
+      $d['proyectos'][$pid]['rfq'] = $R;
       $d['proyectos'][$pid]['actualizado'] = date('Y-m-d');
     }, []);
-    header('Location: operaciones.php?p=' . rawurlencode($pid) . '&ok=4#ofertas', true, 303); exit;
+    header('Location: operaciones.php?p=' . rawurlencode($pid) . '&ok=4' . $avisoRef . '#ofertas', true, 303); exit;
   }
   if ($acc === 'cotizacion' && isset($P[$pid])) {
     nx_modificar('area', function (&$d) use ($pid, $u) {
@@ -173,11 +191,12 @@ nx_cabecera('Operaciones', $u);
 <p class="ap-text">Cada expediente con su naturaleza, lo que necesita, la ficha de producto con el estado de cada dato y sus entregas. El valor de las operaciones no es facturación de NEXBISSA: los ingresos son solo los honorarios.</p></div>
 <?php if ($okMsg): ?><p class="alert" role="status"><?= e($okMsg) ?></p><?php endif; ?>
 <?php if ($err): ?><p class="alert alert--stop" role="alert"><?= e($err) ?></p><?php endif; ?>
+<?php if (isset($_GET['aviso'])): ?><p class="alert alert--stop" role="alert">La serie elegida todavía no tiene datos para esa fecha. Regístrelos en <a href="mercado.php">Mercado</a> o indique el precio a mano.</p><?php endif; ?>
 
 <?php if ($vp !== '' && isset($P[$vp])):
   $p = $P[$vp]; $nat = op_nat($p); $c = $p['commodity'] ?? []; $ents = $p['entregas'] ?? [];
 ?>
-  <p><a href="operaciones.php">← Todas las operaciones</a> · <a href="admin.php?p=<?= e(rawurlencode($vp)) ?>">Abrir el expediente</a> · <a href="selecciones.php?ficha=<?= e(rawurlencode($vp)) ?>">Ficha privada</a></p>
+  <p><a href="operaciones.php">← Todas las operaciones</a> · <a href="admin.php?p=<?= e(rawurlencode($vp)) ?>">Abrir el expediente</a> · <a href="selecciones.php?ficha=<?= e(rawurlencode($vp)) ?>">Ficha privada</a> · <a href="mercado.php">Mercado</a></p>
   <h2 class="h-sub"><?= e($vp) ?> · <?= e($p['nombre'] ?? '') ?></h2>
   <p class="op-muted">Etapa <?= e($p['etapa'] ?? '') ?> · <?= e(nx_sector($p['sector'] ?? '')) ?> · <?= e($p['pais'] ?? '') ?> · originador <?= e($EQ[$p['originador'] ?? '']['nombre'] ?? 'por confirmar') ?></p>
   <form class="form" method="post" action="operaciones.php"><?= nx_csrf_campo() ?><input type="hidden" name="accion" value="guardar"><input type="hidden" name="pid" value="<?= e($vp) ?>">
@@ -204,6 +223,9 @@ nx_cabecera('Operaciones', $u);
   <?php $r = $p['rfq'] ?? []; $qs = $p['cotizaciones'] ?? []; $compra = ($p['origen_op'] ?? 'demanda') !== 'oferta'; ?>
   <p class="op-muted">El mejor precio sale de la competencia entre contrapartes verificadas, no de una promesa. Cada oferta se lleva a la misma base (precio + ajuste por flete o Incoterm + ajuste por calidad) y se compara con la referencia del día. Esta operación busca <?= $compra ? 'proveedor: gana el precio más bajo' : 'comprador: gana el precio más alto' ?>.</p>
   <form class="form" method="post" action="operaciones.php#ofertas"><?= nx_csrf_campo() ?><input type="hidden" name="accion" value="rfq"><input type="hidden" name="pid" value="<?= e($vp) ?>">
+    <div class="fields"><div class="field"><label>Serie de <a href="mercado.php">Mercado</a> (calcula el precio sola)</label><select name="ref_serie"><option value="">— A mano —</option><?php $g = ''; foreach (NX_MERCADO as $k => $c): if ($c[6] !== $g) { echo ($g !== '' ? '</optgroup>' : '') . '<optgroup label="' . e($c[6]) . '">'; $g = $c[6]; } ?><option value="<?= e($k) ?>"<?= ($r['ref_serie'] ?? '') === $k ? ' selected' : '' ?>><?= e($c[0] . ' · ' . $c[3] . (!empty($c[7]) ? ' o ' . $c[7][0] : '') . ($c[1] === 'manual' ? ' (manual)' : '')) ?></option><?php endforeach; ?></optgroup></select></div>
+    <div class="field"><label>Promedio de</label><select name="ref_dias"><?php foreach (['1' => 'Último dato', '5' => '5 datos', '10' => '10 datos', '20' => '20 datos'] as $k => $l): ?><option value="<?= $k ?>"<?= ($r['ref_dias'] ?? '5') === (string) $k ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div></div>
+    <p class="op-muted">Con una serie elegida, el precio, el nombre y la fuente se rellenan solos al guardar: promedio de los datos hasta la fecha indicada (vacía = los más recientes). Para el diésel en USD/t, escriba «USD/t» en Unidad y se convierte.</p>
     <div class="fields"><div class="field"><label>Referencia de mercado</label><input name="ref_nombre" value="<?= e($r['ref_nombre'] ?? '') ?>" maxlength="80" placeholder="Ej.: Brent ICE, Platts ULSD 10 ppm CIF NWE"></div>
     <div class="field"><label>Precio de referencia</label><input name="ref_precio" value="<?= e($r['ref_precio'] ?? '') ?>" maxlength="30" placeholder="90,18"></div>
     <div class="field"><label>Unidad</label><input name="unidad" value="<?= e($r['unidad'] ?? 'USD/bbl') ?>" maxlength="20"></div>
@@ -276,6 +298,7 @@ nx_cabecera('Operaciones', $u);
   </div>
   <p class="op-muted">Los honorarios previstos no son ingresos garantizados: solo cuentan los cobrados.</p>
 
+  <p class="op-muted">Precios de referencia para comparar ofertas: <a href="mercado.php">Mercado</a>.</p>
   <h2 class="h-sub">Expedientes</h2>
   <div style="overflow-x:auto"><table class="op-tbl"><thead><tr><th>Código</th><th>Nombre</th><th>Naturaleza</th><th>Origen</th><th>Necesita</th><th>Datos</th><th>Entregas</th></tr></thead><tbody>
   <?php foreach ($P as $id => $p): $cc = $p['commodity'] ?? []; $nv = count(array_filter($cc, function ($x) { return $x['e'] === 'verificado'; })); ?>
