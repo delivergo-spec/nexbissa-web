@@ -1,0 +1,5 @@
+/* NEXBISSA · demostración: sin copiar, cortar, arrastrar, menú contextual, guardar ni imprimir. */
+(function(){var no=function(e){e.preventDefault();};
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(t){document.addEventListener(t,function(e){var g=e.target;if(g&&g.closest&&g.closest('input,textarea'))return;no(e);});});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','x','s','p','a','u'].indexOf(k)>-1){var g=e.target;if(g&&g.closest&&g.closest('input,textarea')&&k!=='s'&&k!=='p'&&k!=='u')return;no(e);}if(k==='printscreen'){try{navigator.clipboard.writeText('');}catch(x){}}});
+window.addEventListener('beforeprint',function(){document.body.style.visibility='hidden';});window.addEventListener('afterprint',function(){document.body.style.visibility='';});})();

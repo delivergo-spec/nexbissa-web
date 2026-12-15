@@ -1,0 +1,17 @@
+# NEXBISSA — área privada. Entrada por enlace de un solo uso enviado al correo (index.php).
+# Los datos están en privado/datos/, cerrada al navegador.
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "private, no-store"
+  Header set X-Frame-Options "DENY"
+</IfModule>
+
+# Forzar HTTPS: la cookie de sesión solo viaja cifrada
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>

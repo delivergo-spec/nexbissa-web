@@ -1,0 +1,52 @@
+/* NEXBISSA Digital Assets — estilos propios de la división.
+   Complementa a styles.css sin modificarlo. Reutiliza sus variables y componentes. */
+
+.da-hero .wrap { padding-bottom: 88px; }
+.da-hero .hero-row { align-items: center; }
+.da-badge { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--senal); }
+.da-net { flex: 1 1 360px; min-height: 320px; background: var(--grafito-2); border: 1px solid var(--linea-oscura); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.da-net svg { width: 100%; height: auto; max-width: 460px; }
+
+/* Modelo de colaboración */
+.da-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; align-items: stretch; }
+.da-node { border: 1px solid var(--borde-oscuro); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.da-node strong { font-size: 20px; color: var(--blanco); }
+.da-node p { font-size: 15.5px; line-height: 1.55; color: var(--texto-claro); }
+.da-node .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--senal); }
+.da-node--core { background: var(--blanco); border-color: var(--blanco); }
+.da-node--core strong { color: var(--grafito); }
+.da-node--core p { color: var(--texto-2); }
+.da-node--core .tag { color: var(--senal-texto); }
+.da-arrow { display: flex; align-items: center; justify-content: center; padding: 0 14px; color: var(--senal); }
+.da-arrow svg { width: 40px; height: 16px; }
+.da-roles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.da-roles ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--texto-claro); font-size: 15.5px; line-height: 1.5; }
+.da-roles h3 { font-size: 17px; color: var(--hormigon); margin-bottom: 10px; }
+
+@media (max-width: 860px) {
+  .da-flow { grid-template-columns: 1fr; }
+  .da-arrow { padding: 10px 0; }
+  .da-arrow svg { transform: rotate(90deg); }
+}
+
+/* Público objetivo */
+.da-audience { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--borde); margin: 0; padding: 0; list-style: none; }
+.da-audience li { padding: 18px 4px; border-bottom: 1px solid var(--borde); font-size: 18px; font-weight: 500; display: flex; align-items: center; gap: 14px; }
+.da-audience .tick { width: 8px; height: 20px; background: var(--azul); }
+
+/* INVSTIA: estado de cada capacidad */
+.da-caps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.da-caps li { background: var(--blanco); padding: 20px; display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--grafito); }
+.da-caps li strong { font-size: 17px; }
+.da-caps li span.desc { font-size: 15px; color: var(--texto-2); line-height: 1.5; }
+.da-caps .state { align-self: flex-start; }
+
+/* Declaración legal */
+.da-legal { border: 1px solid var(--borde); border-left: 4px solid var(--grafito); background: var(--blanco); padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+.da-legal strong { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--senal-texto); }
+.da-legal p { font-size: 15.5px; line-height: 1.6; color: var(--texto-2); }
+
+/* Formulario: aviso de envío */
+.da-sent { display: none; }
+.da-sent.is-visible { display: block; }
+.field .req { color: #8A2E12; }

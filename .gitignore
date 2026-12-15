@@ -1,0 +1,14 @@
+# Nunca subir: claves, datos, documentos ni copias
+privado/config-*.php
+privado/area/config-*.php
+config-*.php
+privado/datos/
+privado/docs/
+privado/salas/
+privado/copias/
+**/.clave
+*.json
+*.log
+bak-*
+*.zip
+.DS_Store

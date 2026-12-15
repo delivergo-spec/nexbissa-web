@@ -1,0 +1,114 @@
+NEXBISSA — VERSIÓN PRELIMINAR DE LA WEB PARA SOCIOS
+=====================================================
+
+Contenido
+---------
+index.html          Elige idioma automáticamente según el navegador (con enlaces de respaldo)
+en/index.html       Página principal en inglés
+es/index.html       Página principal en español
+pt-br/index.html    Página principal en portugués de Brasil
+assets/styles.css   Estilos de la marca
+assets/favicon.svg  Icono del navegador
+assets/fonts/       Tipografías Archivo e Instrument Serif (licencia OFL, alojadas en el propio servidor)
+es|en|pt-br/acceso…   Acceso privado: premisa, requisitos y formularios de empresa y de oportunidad
+                    (es/acceso.html, en/access.html, pt-br/acesso.html)
+es|en|pt-br/gracias…  Confirmación de recepción (gracias / thanks / obrigado)
+es|en|pt-br/area-privada…  Explicación del área privada (en inglés: private-area.html)
+enviar.php          Recibe los formularios y los envía por correo (no guarda nada en el servidor)
+assets/forms.js     Comprobaciones de requisitos en el navegador
+area-privada/       Carpeta del área privada. CERRADA por defecto (su .htaccess bloquea todo)
+robots.txt          Pide a los buscadores que no indexen el sitio
+.htaccess           Configuración básica de Apache (es un archivo oculto: no lo borres)
+
+Cómo subirla a Strato
+---------------------
+1. Descomprime el ZIP en tu ordenador.
+2. Entra en tu espacio web de Strato por SFTP/FTP (por ejemplo con FileZilla) o con el gestor de archivos del panel.
+3. Sube TODO el contenido de la carpeta (no la carpeta en sí) a la carpeta a la que apunta tu dominio
+   o a una subcarpeta, por ejemplo /preview/. Asegúrate de que se sube también el archivo oculto .htaccess.
+4. Abre el dominio (o dominio/preview/) en el navegador.
+
+Funciona en cualquier carpeta: todas las rutas son relativas.
+
+Antes de enseñarla
+------------------
+- Es una versión preliminar: lleva una franja naranja de "no publicar" y está bloqueada para buscadores
+  (robots.txt, meta noindex y cabecera X-Robots-Tag).
+- Recomendado: proteger la carpeta con contraseña desde el panel de Strato, si tu plan lo permite,
+  para que solo la vean tus socios.
+- Los textos entre corchetes y resaltados en amarillo son datos pendientes (correo, sociedad, domicilio,
+  formularios, presencia real en cada país).
+- No hay cookies ni analítica. Los formularios de acceso solo funcionan cuando configures enviar.php (abajo).
+
+Antes del lanzamiento público
+-----------------------------
+- Quitar la franja de borrador, robots.txt, las etiquetas noindex y la cabecera X-Robots-Tag del .htaccess.
+- Completar aviso legal, privacidad y cookies, y los datos de la sociedad titular.
+- Revisión jurídica de los textos sobre inversión (ver el documento de consulta jurídica).
+
+Formularios de acceso (empresas y oportunidades de negocio)
+----------------------------------------------
+Premisa: "El capital no permite perder tiempo. Y seguro que usted tampoco."
+Filtros aplicados (en el navegador y otra vez en el servidor):
+- Enfoque: negocio entre empresas. La web no habla de inversión, patrimonio ni origen de fondos, y NEXBISSA
+  no recibe dinero de nadie: cualquier acuerdo económico se firma directamente entre las empresas.
+- Empresa o grupo: facturación o volumen anual mínimo de 1 millón de USD; si marca menos, no puede enviar.
+  Declaración de que actúa en nombre de la empresa, verificación de la empresa y de sus titulares, y acuerdos.
+- Proyecto: mercado potencial cuantificado con su fuente; resumen ejecutivo o presentación obligatorios;
+  un intermediario debe declarar mandato escrito. El asunto del correo lleva la prioridad por mercado:
+  ALTA (más de 100 M USD), MEDIA (10–100 M), BAJA (menos de 10 M).
+- No se adjuntan documentos ni se piden datos de identidad: eso llega después del acuerdo de confidencialidad.
+- Antispam sin cookies: campo trampa invisible y tiempo mínimo de relleno.
+
+Para activarlos:
+1. Crea en Strato un buzón del dominio (p. ej. acceso@nexbissa.com) y otra dirección remitente (p. ej. web@nexbissa.com).
+2. Abre enviar.php y rellena $DESTINO y $REMITENTE al principio del archivo.
+3. Sube la web y haz una prueba de cada formulario. Si sale "El envío todavía no está activado", falta el paso 2.
+Mientras no se configure, los formularios devuelven ese aviso y no se envía nada.
+
+Aprobación manual y área privada
+--------------------------------
+1. Revisa cada correo y verifica la identidad. Después firma con la parte el NDA y el acuerdo de no elusión,
+   que registra quién presenta a quién y qué socios de NEXBISSA intervienen. Es el mismo marco
+   para todos, venga de Brasil, Venezuela, Europa, Estados Unidos o cualquier otro país.
+   (Los modelos de acuerdo deben redactarlos los abogados: ver el documento de consulta jurídica.)
+2. Protege la carpeta area-privada/ con contraseña:
+   - Opción A (si tu plan de Strato lo incluye): protección de directorios desde el panel.
+   - Opción B: crea un archivo .htpasswd FUERA de la carpeta pública con un usuario por persona aprobada,
+     y en area-privada/.htaccess borra el bloque "Require all denied / Deny from all" y descomenta el bloque Auth.
+3. Envía a cada persona aprobada su usuario y contraseña por un canal distinto al correo de la solicitud.
+4. Para retirar un acceso, borra su usuario del .htpasswd.
+Hasta que hagas el paso 2, area-privada/ está cerrada para todo el mundo (error 403): es lo esperado.
+
+Antes de activar los formularios (importante)
+---------------------------------------------
+- Publicar la política de privacidad (los formularios la enlazan como [pendiente]).
+- Los correos contienen datos personales de contacto: guardarlos solo lo necesario y borrar los descartados.
+- Revisión jurídica de los textos de acceso y de los honorarios (ver el documento de consulta jurídica).
+
+Documentos tras la aprobación (fase siguiente)
+----------------------------------------------
+La página de acceso explica el proceso y el área privada muestra un EJEMPLO de expediente (datos ficticios).
+La generación automática de NDA y contratos, la firma electrónica y el expediente real de cada usuario
+NO funcionan en Strato: necesitan la plataforma de expedientes y un proveedor de firma electrónica.
+Ver el documento "NEXBISSA — Flujo documental tras la aprobación".
+
+Zoho Sign: aprobar con un clic y enviar NDA + no elusión
+-------------------------------------------------------
+Archivos: aprobar.php, privado/aprobacion.php, privado/config-zoho.php (privado/ está bloqueada al navegador).
+Mientras config-zoho.php esté vacío, todo funciona como antes (solo correo).
+
+Estado (17/10/2026): plan Enterprise activo y plantilla "Acuerdos de acceso NEXBISSA - NDA y no elusion v0.9"
+creada en Zoho Sign (UE). Sus identificadores ya están en privado/config-zoho.php.
+
+Para terminar (una sola vez, tras subir la web a Strato):
+1. Abre https://TU-DOMINIO/configurar-zoho.php y sigue las instrucciones de la página:
+   crea un Self Client en api-console.zoho.eu, genera un código con el alcance
+   ZohoSign.templates.ALL,ZohoSign.documents.ALL y pégalo junto con Client ID, Client Secret
+   y el nombre y correo de quien firma por NEXBISSA.
+2. La página guarda todo en privado/config-zoho.php y se bloquea sola. Después BORRA configurar-zoho.php.
+3. Configura también $DESTINO y $REMITENTE en enviar.php (buzones del dominio).
+4. Prueba: envía una solicitud con tu propio correo. El aviso trae "APROBAR Y ENVIAR NDA + NO ELUSIÓN".
+   Al abrirlo verás un resumen; al pulsar "Aprobar y enviar los acuerdos", Zoho envía el documento a firmar.
+   El enlace caduca a los 30 días y no se puede alterar.
+Nunca envíes estas claves por correo ni las pegues en ningún chat.
