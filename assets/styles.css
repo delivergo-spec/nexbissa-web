@@ -270,3 +270,7 @@ button, a { -webkit-tap-highlight-color: rgba(143,179,217,.25); }
 .ticker--tv .ticker-view { -webkit-mask-image: none; mask-image: none; min-height: 46px; }
 .ticker--tv .tradingview-widget-container { width: 100%; }
 .ticker-note a { color: var(--senal); }
+.ticker-rt { flex: none; align-self: center; margin: 0 max(12px, env(safe-area-inset-right, 0px)) 0 8px; padding: 5px 10px; border: 1px solid var(--borde-oscuro); background: transparent; color: var(--senal);
+  font: 600 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.ticker-rt:hover, .ticker-rt:focus-visible { background: var(--linea-oscura); color: var(--blanco); }
+.ticker-rt::before { content: "●"; color: #6FCF97; margin-right: 6px; font-size: 9px; }
