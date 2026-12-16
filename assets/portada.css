@@ -57,8 +57,8 @@
 /* ── Proceso interactivo ── */
 .proc { position: relative; }
 .proc > .proc-line { z-index: 0; }
-.proc-track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; list-style: none; margin: 0; padding: 0; }
-.proc-line { position: absolute; left: 20px; right: calc(100% / 6 - 20px); top: 19px; height: 2px; background: var(--borde-oscuro); }
+.proc-track { position: relative; display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); gap: 0; list-style: none; margin: 0; padding: 0; }
+.proc-line { position: absolute; left: 20px; right: calc(100% / var(--n, 6) - 20px); top: 19px; height: 2px; background: var(--borde-oscuro); }
 .proc-line i { position: absolute; inset: 0; background: var(--senal); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .2s linear; }
 .proc-step { position: relative; padding-right: 18px; }
 .proc-step button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -109,3 +109,37 @@
   .franja-img { transform: none !important; }
   .card:hover, .door:hover { transform: none; }
 }
+
+/* ── Página de Suministro y comercio ── */
+.hero2--sup .hero2-img { background-image: url('img/nx-energia.jpg'); background-position: center 45%; }
+.hero2 .da-badge { color: var(--senal); }
+.sup-prod { background: var(--hormigon); }
+.sup-ref { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--borde); font-size: 13px; color: var(--acero-texto); }
+.sup-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+.sup-lists h3 { font-size: 21px; margin: 0 0 12px; }
+.sup-lists ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.sup-lists li { padding-left: 22px; position: relative; font-size: 17px; line-height: 1.5; color: var(--texto-2); }
+.sup-lists li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--senal-texto); }
+.sup-hon { border-left: 2px solid var(--senal); padding: 4px 0 4px 24px; max-width: 760px; }
+.sup-hon h3 { color: var(--blanco); font-size: 21px; margin: 0 0 8px; }
+.sup-hon p { color: var(--texto-claro); font-size: 17px; line-height: 1.6; margin: 0; }
+
+/* ── Portada: tres líneas de negocio ── */
+.lineas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.linea { background: var(--blanco); display: flex; flex-direction: column; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease; }
+.linea:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(14,42,71,.12); }
+.linea-img { height: 190px; background-size: cover; background-position: center; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.linea:hover .linea-img { transform: scale(1.06); }
+.linea-body { padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; position: relative; background: var(--blanco); }
+.linea-body .num { color: var(--senal-texto); font-size: 14px; }
+.linea-body h3 { font-size: 24px; line-height: 1.2; }
+.linea-body p { color: var(--texto-2); font-size: 16px; line-height: 1.55; }
+.linea-body ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--borde); padding-top: 14px; }
+.linea-body li { font-size: 14.5px; line-height: 1.5; color: var(--acero-texto); }
+.linea-body li strong { color: var(--texto-2); font-weight: 600; }
+.linea-link { margin-top: auto; padding-top: 10px; font-weight: 600; color: var(--senal-texto); text-decoration: none; }
+.linea-link:hover { text-decoration: underline; }
+.linea--destacada { outline: 2px solid var(--senal-texto); outline-offset: -2px; }
+@media (max-width: 900px) { .lineas { grid-template-columns: 1fr; } .linea-img { height: 170px; } }
+@media (prefers-reduced-motion: reduce) { .linea:hover, .linea:hover .linea-img { transform: none; } }
+#productos .grid--wide { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
