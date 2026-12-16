@@ -143,3 +143,9 @@
 @media (max-width: 900px) { .lineas { grid-template-columns: 1fr; } .linea-img { height: 170px; } }
 @media (prefers-reduced-motion: reduce) { .linea:hover, .linea:hover .linea-img { transform: none; } }
 #productos .grid--wide { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+/* Tarjetas de línea ligeras (16/12/2026): toda la tarjeta es el enlace; áreas como etiquetas cortas */
+a.linea { text-decoration: none; color: inherit; }
+.linea-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.linea-tags span { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--texto-2); background: var(--hormigon); padding: 5px 10px; }
+a.linea:hover .linea-link { text-decoration: underline; }
+a.linea:focus-visible { outline: 2px solid var(--senal-texto); outline-offset: 3px; }
