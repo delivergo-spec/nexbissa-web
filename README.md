@@ -13,3 +13,6 @@ Hoy se publica subiendo archivos al espacio web de Strato (raíz `/nexbissa`). A
 - Ningún cambio se publica sin aprobación de Luis.
 - No subir secretos ni datos personales al repositorio.
 - Actualizar este repositorio exportando desde `area-privada/exportar-codigo.php` (solo administradores).
+
+## Fotos de la portada v2
+`assets/img/nx-*.jpg` están solo en el servidor (no en el repositorio). Son de Unsplash, con licencia Unsplash (uso comercial libre, sin atribución obligatoria): energía 3J2FB7BItdA, infraestructura ZjmKvH9pBrM, logística 9cCeS9Sg6nU, tecnología M5tzZtFCOfs, Madrid UfTH3gNcSJc, São Paulo 0phxYpfFHpg, franja 2987j1bsfxo (identificadores de unsplash.com/photos/…).

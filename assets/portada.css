@@ -1,0 +1,111 @@
+/* NEXBISSA — Portada v2: imagen a sangre, aparición al hacer scroll, sectores con foto, proceso y corredor interactivos.
+   Misma marca y paleta (styles.css). Todo el movimiento se desactiva con «reducir movimiento». */
+
+/* ── Hero a pantalla completa ── */
+.hero2 { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; overflow: hidden; background: var(--grafito); color: var(--hormigon); isolation: isolate; }
+.hero2-img { position: absolute; inset: -4%; background: url('img/hero-industria-naturaleza.jpg') center 60% / cover no-repeat; z-index: -2; animation: hero2-zoom 24s ease-out both; will-change: transform; }
+.hero2::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(10,31,53,.94) 0%, rgba(10,31,53,.78) 38%, rgba(10,31,53,.25) 72%, rgba(10,31,53,.15) 100%),
+              linear-gradient(0deg, rgba(10,31,53,.85) 0%, rgba(10,31,53,0) 42%); }
+.hero2 .wrap { width: 100%; padding-top: 140px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 28px; }
+.hero2 .h-display { font-size: clamp(48px, 8.4vw, 104px); max-width: 11ch; text-wrap: balance; }
+.hero2 .lead { color: var(--texto-claro); max-width: 560px; }
+.hero2-pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 24px; font-size: 13px; color: var(--texto-claro-2); }
+.hero2-scroll { display: inline-flex; align-items: center; gap: 10px; color: var(--texto-claro); text-decoration: none; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.hero2-scroll span { width: 1px; height: 36px; background: linear-gradient(var(--senal), transparent); animation: hero2-cue 2.2s ease-in-out infinite; }
+@keyframes hero2-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes hero2-cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+/* ── Aparición al hacer scroll ── */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .rv.is-in { opacity: 1; transform: none; }
+
+/* ── Tarjetas con elevación ── */
+.card, .door, .fee, .card--azul { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(14,42,71,.12); }
+.card { position: relative; }
+.card::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; height: 2px; background: var(--senal-texto); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.card:hover::after { transform: scaleX(1); }
+.door:hover { transform: translateY(-4px); }
+
+/* ── Franja de imagen con parallax ── */
+.franja { position: relative; min-height: 78vh; display: flex; align-items: center; overflow: hidden; color: var(--blanco); isolation: isolate; }
+.franja-img { position: absolute; inset: -18% 0; background: url('img/nx-franja.jpg') center / cover no-repeat; z-index: -2; will-change: transform; }
+.franja::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,31,53,.9), rgba(10,31,53,.55) 60%, rgba(10,31,53,.35)); }
+.franja .wrap { width: 100%; padding-top: 96px; padding-bottom: 96px; }
+.franja blockquote { margin: 0; font-family: var(--serif); font-size: clamp(34px, 5.2vw, 64px); line-height: 1.08; max-width: 22ch; text-wrap: balance; }
+.franja blockquote em { font-style: normal; color: var(--senal); }
+
+/* ── Sectores con foto ── */
+.sect-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.sect { position: relative; overflow: hidden; min-height: 300px; display: flex; align-items: flex-end; color: var(--blanco); background: var(--grafito); grid-column: span 2; isolation: isolate; }
+.sect:nth-child(1), .sect:nth-child(2) { grid-column: span 3; min-height: 380px; }
+.sect-img { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -2; transform: scale(1.02); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.sect::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,31,53,.92) 0%, rgba(10,31,53,.35) 55%, rgba(10,31,53,.1) 100%); transition: background .5s; }
+.sect:hover .sect-img { transform: scale(1.09); }
+.sect-txt { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.sect-txt .k { display: inline-block; width: 28px; height: 3px; }
+.sect-txt strong { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.sect-img--energia { background-image: url('img/nx-energia.jpg'); }
+.sect-img--infra { background-image: url('img/nx-infra.jpg'); }
+.sect-img--tecno { background-image: url('img/nx-tecno.jpg'); }
+.sect-img--logistica { background-image: url('img/nx-logistica.jpg'); }
+.sect-img--crecimiento { background-image: url('img/nx-madrid.jpg'); }
+@media (max-width: 860px) { .sect-grid { grid-template-columns: 1fr 1fr; } .sect, .sect:nth-child(1), .sect:nth-child(2) { grid-column: span 1; min-height: 240px; } .sect:nth-child(1) { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .sect-grid { grid-template-columns: 1fr; } .sect:nth-child(n) { grid-column: 1 / -1; min-height: 220px; } }
+
+/* ── Proceso interactivo ── */
+.proc { position: relative; }
+.proc > .proc-line { z-index: 0; }
+.proc-track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; list-style: none; margin: 0; padding: 0; }
+.proc-line { position: absolute; left: 20px; right: calc(100% / 6 - 20px); top: 19px; height: 2px; background: var(--borde-oscuro); }
+.proc-line i { position: absolute; inset: 0; background: var(--senal); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .2s linear; }
+.proc-step { position: relative; padding-right: 18px; }
+.proc-step button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.proc-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--grafito); border: 2px solid var(--borde-oscuro); color: var(--texto-claro-2); font-size: 13px; font-weight: 600; transition: all .4s ease; position: relative; z-index: 1; }
+.proc-step strong { font-size: 19px; color: var(--texto-claro-2); transition: color .4s; }
+.proc-step.is-on .proc-dot { border-color: var(--senal); background: var(--senal); color: var(--grafito); box-shadow: 0 0 0 6px rgba(143,179,217,.15); }
+.proc-step.is-on strong { color: var(--blanco); }
+.proc-step button:focus-visible .proc-dot { outline: 2px solid var(--blanco); outline-offset: 3px; }
+.proc-panel { margin-top: 36px; min-height: 92px; border-left: 2px solid var(--senal); padding: 6px 0 6px 24px; }
+.proc-panel .n { color: var(--senal); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.proc-panel p { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin: 6px 0 0; color: var(--blanco); max-width: 30ch; }
+@media (max-width: 760px) {
+  .proc-track { grid-template-columns: 1fr; gap: 18px; }
+  .proc-line { left: 19px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .proc-line i { transform: scaleY(var(--p, 0)); transform-origin: top; }
+  .proc-step button { flex-direction: row; align-items: center; }
+}
+
+/* ── Corredor interactivo ── */
+.corr { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: stretch; }
+.corr-map { background: var(--grafito); position: relative; min-height: 420px; overflow: hidden; }
+.corr-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.corr-arc { fill: none; stroke: var(--borde-oscuro); stroke-width: 1.6; stroke-dasharray: 5 7; animation: corr-flow 2.4s linear infinite; }
+.corr-arc.is-on { stroke: var(--senal); stroke-width: 2.2; }
+@keyframes corr-flow { to { stroke-dashoffset: -24; } }
+.corr-node { cursor: pointer; }
+.corr-node circle.p { fill: var(--grafito); stroke: var(--senal); stroke-width: 2; transition: r .3s; }
+.corr-node circle.h { fill: var(--senal); opacity: 0; }
+.corr-node.is-on circle.p { fill: var(--senal); }
+.corr-node.is-on circle.h { animation: corr-pulse 1.8s ease-out infinite; }
+@keyframes corr-pulse { from { opacity: .45; r: 10; } to { opacity: 0; r: 30; } }
+.corr-node text { fill: var(--texto-claro); font: 600 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.corr-node.is-on text { fill: var(--blanco); }
+.corr-dots circle { fill: #1F3F63; }
+.corr-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.corr-tabs button { font: 600 13px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--borde); background: var(--blanco); color: var(--texto-2); cursor: pointer; transition: all .25s; }
+.corr-tabs button[aria-selected="true"] { background: var(--grafito); color: var(--blanco); border-color: var(--grafito); }
+.corr-card { background: var(--hormigon); display: flex; flex-direction: column; min-height: 100%; }
+.corr-photo { height: 200px; background: var(--azul) center / cover no-repeat; transition: opacity .4s; }
+.corr-body { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.corr-body[hidden] { display: none; }
+@media (max-width: 860px) { .corr { grid-template-columns: 1fr; } .corr-map { min-height: 0; aspect-ratio: 600 / 420; } }
+
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero2-img, .hero2-scroll span, .corr-arc, .corr-node.is-on circle.h { animation: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  .franja-img { transform: none !important; }
+  .card:hover, .door:hover { transform: none; }
+}
