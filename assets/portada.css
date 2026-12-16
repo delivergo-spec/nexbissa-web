@@ -50,7 +50,7 @@
 .sect-img--infra { background-image: url('img/nx-infra.jpg'); }
 .sect-img--tecno { background-image: url('img/nx-tecno.jpg'); }
 .sect-img--logistica { background-image: url('img/nx-logistica.jpg'); }
-.sect-img--crecimiento { background-image: url('img/nx-madrid.jpg'); }
+.sect-img--crecimiento { background-image: url('img/nx-crecimiento.jpg'); }
 @media (max-width: 860px) { .sect-grid { grid-template-columns: 1fr 1fr; } .sect, .sect:nth-child(1), .sect:nth-child(2) { grid-column: span 1; min-height: 240px; } .sect:nth-child(1) { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .sect-grid { grid-template-columns: 1fr; } .sect:nth-child(n) { grid-column: 1 / -1; min-height: 220px; } }
 
@@ -111,7 +111,7 @@
 }
 
 /* ── Página de Suministro y comercio ── */
-.hero2--sup .hero2-img { background-image: url('img/nx-energia.jpg'); background-position: center 45%; }
+.hero2--sup .hero2-img { background-image: url('img/nx-sup-hero2.jpg'); background-position: center 55%; }
 .hero2 .da-badge { color: var(--senal); }
 .sup-prod { background: var(--hormigon); }
 .sup-ref { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--borde); font-size: 13px; color: var(--acero-texto); }
