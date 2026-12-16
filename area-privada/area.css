@@ -197,3 +197,18 @@ p.ap-fis { display: block; }
 @media (max-width: 640px) { .ap-ped thead { display: none; } .ap-ped tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--borde); } .ap-ped td { border: none; padding: 0; } .ap-ped td:first-child { grid-column: 1 / -1; font-weight: 600; } }
 .ap-decl { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
 .ap-decl .check { align-items: flex-start; }
+
+/* Menú de administración compacto (nucleo.php, 16/12/2026) */
+.nav--admin { column-gap: 18px; align-items: center; }
+.nav--admin a[aria-current="page"], .nav-mas summary.is-actual { color: var(--blanco); box-shadow: inset 0 -2px 0 var(--senal); }
+.nav-mas { position: relative; }
+.nav-mas summary { list-style: none; cursor: pointer; color: var(--texto-claro); }
+.nav-mas summary::-webkit-details-marker { display: none; }
+.nav-mas summary::after { content: " ▾"; font-size: 11px; }
+.nav-mas[open] summary::after { content: " ▴"; }
+.nav-mas summary:hover { color: var(--blanco); }
+.nav-mas__lista { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; min-width: 190px; display: flex; flex-direction: column;
+  background: var(--grafito); border: 1px solid var(--linea-oscura); box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: 6px 0; }
+.nav-mas__lista a { padding: 8px 16px; white-space: nowrap; }
+.nav-mas__lista a:hover { background: var(--linea-oscura); }
+@media (max-width: 640px) { .nav-mas__lista { right: auto; left: 0; } }

@@ -674,14 +674,23 @@ function nx_cabecera($titulo, $usuario = null) {
   $acceso = ['es' => '../es/acceso.html', 'en' => '../en/access.html', 'pt' => '../pt-br/acesso.html'][$l];
   echo '<!doctype html><html lang="' . $html . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
   echo '<meta name="robots" content="noindex, nofollow"><title>' . e($titulo) . ' — NEXBISSA</title>';
-  echo '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="area.css?v=20261116b"><script src="area.js?v=20261122a" defer></script><script src="../assets/chat.js?v=20261106b" defer></script></head><body>';
+  echo '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="area.css?v=20261216a"><script src="area.js?v=20261216a" defer></script><script src="../assets/chat.js?v=20261106b" defer></script></head><body>';
   echo '<header class="header"><div class="wrap"><a class="brand" href="' . ($usuario ? 'panel.php' : $acceso) . '" aria-label="NEXBISSA">';
   echo '<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><polygon points="18,82 31,82 43,18 30,18" fill="#FFFFFF"/><polygon points="30,18 44,18 66,82 52,82" fill="#FFFFFF"/><polygon points="56,82 69,82 81,18 68,18" fill="#4A86C5"/></svg>';
   echo '<span class="brand-name">NEXBISSA</span></a><div class="header-actions">';
   $nov = '';
   if ($usuario && !(function_exists('nx_es_demo') && nx_es_demo($usuario))) { $nn = nx_novedades_nuevas($usuario); $nov = '<a href="panel.php#novedades">' . e(nx_tx('novedades')) . ($nn ? ' <span class="ap-badge">' . $nn . '</span>' : '') . '</a>'; }
   if ($usuario && function_exists('nx_es_demo') && nx_es_demo($usuario)) echo '<nav class="nav"><a href="demo.php">Demostración</a></nav>';
-  elseif ($usuario && nx_es_admin($usuario)) echo '<nav class="nav" style="column-gap:14px"><a href="panel.php">Proyectos</a><a href="operaciones.php">Operaciones</a><a href="oportunidades.php">Oportunidades</a><a href="reuniones.php">Reuniones</a><a href="selecciones.php">Selecciones</a><a href="admin.php">Administración</a><a href="ayuda.php">Cómo funciona</a>' . $nov . '<a href="cuenta.php">Mi cuenta</a></nav>';
+  elseif ($usuario && nx_es_admin($usuario)) {
+    // Menú de administración: lo diario a la vista; el resto en «Más» (desplegable sin JavaScript, compatible con la CSP).
+    $aqui = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $ln = function ($href, $txt) use ($aqui) { return '<a href="' . $href . '"' . ($aqui === $href ? ' aria-current="page"' : '') . '>' . $txt . '</a>'; };
+    $mas = ['mercado.php' => 'Mercado', 'admin.php' => 'Administración', 'ayuda.php' => 'Cómo funciona', 'cuenta.php' => 'Mi cuenta'];
+    echo '<nav class="nav nav--admin">' . $ln('panel.php', 'Proyectos') . $ln('operaciones.php', 'Operaciones') . $ln('oportunidades.php', 'Oportunidades') . $ln('reuniones.php', 'Reuniones') . $ln('selecciones.php', 'Selecciones') . $nov
+      . '<details class="nav-mas"><summary' . (isset($mas[$aqui]) ? ' class="is-actual"' : '') . '>Más</summary><div class="nav-mas__lista">';
+    foreach ($mas as $h => $t) echo $ln($h, $t);
+    echo '</div></details></nav>';
+  }
   elseif ($usuario && nx_codigo_de($usuario)) echo '<nav class="nav"><a href="panel.php">Mis proyectos y tareas</a>' . (nx_es_partner($usuario) ? '<a href="oportunidades.php">' . e(t('oportunidades')) . '</a>' : '') . '<a href="reuniones.php">Reuniones</a><a href="ayuda.php">Cómo funciona</a>' . $nov . '<a href="cuenta.php">' . e(t('mi_cuenta')) . '</a></nav>';
   elseif ($usuario && nx_es_partner($usuario)) echo '<nav class="nav"><a href="panel.php">' . e(t('mis_proyectos')) . '</a><a href="oportunidades.php">' . e(t('oportunidades')) . '</a>' . (nx_reu_de($usuario) ? '<a href="reuniones.php">' . e(nx_reu_t('reuniones')) . '</a>' : '') . '<a href="perfil.php">' . e(t('perfil_interes')) . '</a>' . $nov . '<a href="cuenta.php">' . e(t('mi_cuenta')) . '</a></nav>';
   elseif ($usuario) echo '<nav class="nav"><a href="panel.php">' . e(t('mis_proyectos')) . '</a>' . (nx_reu_de($usuario) ? '<a href="reuniones.php">' . e(nx_reu_t('reuniones')) . '</a>' : '') . $nov . '<a href="cuenta.php">' . e(t('mi_cuenta')) . '</a></nav>';

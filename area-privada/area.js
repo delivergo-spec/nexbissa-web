@@ -44,4 +44,10 @@
     if (k && location.hash) { k.href = k.getAttribute('href') + location.hash; }
   });
   document.querySelectorAll('input[data-select]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
+  // Menú «Más»: se cierra al pulsar fuera o con Escape.
+  var mas = document.querySelector('.nav-mas');
+  if (mas) {
+    document.addEventListener('click', function (e) { if (mas.open && !mas.contains(e.target)) mas.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mas.open) { mas.open = false; mas.querySelector('summary').focus(); } });
+  }
 })();
