@@ -17,3 +17,4 @@ Hoy se publica subiendo archivos al espacio web de Strato (raíz `/nexbissa`). A
 ## Fotos de la portada v2
 `assets/img/nx-*.jpg` están solo en el servidor (no en el repositorio). Son de Unsplash, con licencia Unsplash (uso comercial libre, sin atribución obligatoria): energía 3J2FB7BItdA, infraestructura ZjmKvH9pBrM, logística 9cCeS9Sg6nU, tecnología M5tzZtFCOfs, Madrid UfTH3gNcSJc, São Paulo 0phxYpfFHpg, franja 2987j1bsfxo (identificadores de unsplash.com/photos/…).
 Más fotos (16/12/2026): líneas de negocio, proyectos 91AQt9p4Mo8, suministro -subrrYxv8A, expansión KB9r_hTzyeQ; portada de Suministro U9_pRASawlc (nx-sup-hero2; la anterior XrDbdmqsPdk se retiró porque mostraba el nombre real del barco); sector crecimiento Wm8opOd-MDE.
+Venezuela (ficha del corredor, 17/12/2026): X-o-Pd_FRU4 (nx-venezuela.jpg), balancín petrolero.
