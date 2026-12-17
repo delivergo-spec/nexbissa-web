@@ -154,6 +154,8 @@ $asuntoCod = '=?UTF-8?B?' . base64_encode(linea($asunto)) . '?=';
 
 $enviado = @mail($DESTINO, $asuntoCod, $cuerpo, $cabeceras, '-f' . linea($REMITENTE));
 if (is_file(__DIR__ . '/nexbissa_hoja.php')) { try { require_once __DIR__ . '/nexbissa_hoja.php'; nxb_reenviar_a_hoja($_POST); } catch (Throwable $e) { error_log('NEXBISSA hoja: ' . $e->getMessage()); } } // registra la solicitud en la hoja Expedientes
+// Centro de alertas: aviso a la persona encargada (el buzón ya lo ha recibido). Los datos van solo en el correo, no se guardan en la alerta.
+try { require_once __DIR__ . '/privado/area/nucleo.php'; nx_alerta('importante', 'solicitudes', $asunto, 'Nueva solicitud desde el formulario de la web (' . $tipo . ', ' . $pais . '). Los datos están en el correo enviado a ' . $DESTINO . '.', ['texto_correo' => $cuerpo, 'excluir' => [$DESTINO], 'enlace' => '/area-privada/admin.php']); } catch (Throwable $e) { error_log('NEXBISSA alerta: ' . $e->getMessage()); }
 if (!$enviado) volver($error, 'envio');
 // NEXBISSA 07/11/2026 · acuse de recibo al solicitante (no bloquea si falla)
 $acuses = [

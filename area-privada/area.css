@@ -212,3 +212,24 @@ p.ap-fis { display: block; }
 .nav-mas__lista a { padding: 8px 16px; white-space: nowrap; }
 .nav-mas__lista a:hover { background: var(--linea-oscura); }
 @media (max-width: 640px) { .nav-mas__lista { right: auto; left: 0; } }
+
+/* Alertas (v1.0 · 17/12/2026) */
+.ap-badge--urg { background: #A3261B; }
+.op-muted { color: #7F93A8; font-size: 13px; }
+.al-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.al-filtros a { padding: 5px 11px; border: 1px solid #D5E2EF; border-radius: 999px; text-decoration: none; color: var(--grafito); }
+.al-filtros a[aria-current] { background: var(--grafito); border-color: var(--grafito); color: #fff; }
+.al-lista { display: grid; gap: 10px; }
+.al { border: 1px solid #E3EEF8; border-left: 4px solid #9FB4C8; background: #fff; padding: 12px 14px; display: grid; gap: 6px; }
+.al--urgente { border-left-color: #A3261B; } .al--importante { border-left-color: #C98A1B; } .al--resuelta { opacity: .62; }
+.al__cab { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 13px; color: #5A6B7D; }
+.al__tit { font-weight: 600; font-size: 15px; color: var(--grafito); }
+.al__txt { white-space: pre-wrap; font-size: 13px; color: #3C4A58; margin: 6px 0 0; max-height: 320px; overflow: auto; }
+.al__acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.al__acc form { display: flex; gap: 6px; align-items: center; margin: 0; }
+.al__acc input[type=text] { font-size: 13px; padding: 6px 8px; min-width: 0; width: 220px; max-width: 100%; }
+.al-chip { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; }
+.al-chip--urgente { background: #FBE7E7; color: #8A1F1F; } .al-chip--importante { background: #FDF1DC; color: #7A520F; } .al-chip--info { background: #F2F4F7; color: #5A6B7D; }
+.al-chip--estado { background: #E3EEF8; color: #2D5F93; }
+.al-btn { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid #C9D6E3; background: #fff; cursor: pointer; }
+.al-btn--ok { background: var(--grafito); color: #fff; border-color: var(--grafito); }

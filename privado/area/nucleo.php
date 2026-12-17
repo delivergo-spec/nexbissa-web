@@ -91,11 +91,10 @@ function nx_nueva_ref(array &$a) {
   $a['contador'][$y] = $n;
   return sprintf('NXB-%s-%03d', $y, $n);
 }
-/* Aviso interno a NEXBISSA (buzón de contacto). */
+/* Aviso interno a NEXBISSA: pasa por el centro de alertas (alertas.php), que lo registra, lo clasifica y lo envía por correo. */
 function nx_avisar($asunto, $cuerpo) {
-  $c = nx_cfg();
-  $cab = 'From: ' . $c['nombre_remitente'] . ' <' . $c['remitente'] . ">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n";
-  return @mail($c['contacto'], '=?UTF-8?B?' . base64_encode($asunto) . '?=', $cuerpo, $cab, '-f' . $c['remitente']);
+  [$nivel, $area] = nx_alerta_clasificar($asunto);
+  return nx_alerta($nivel, $area, $asunto, $cuerpo);
 }
 function nx_mail($para, $asunto, $cuerpo) {
   if (nx_sin_correo($para)) return false; // persona sin correo: se le comunica por su canal (teléfono, en persona, papel)
@@ -654,6 +653,7 @@ function nx_faltan(array $p, $etapa) {
 
 require_once __DIR__ . '/operacion.php';
 require_once __DIR__ . '/avisos.php';
+require_once __DIR__ . '/alertas.php';
 require_once __DIR__ . '/invitaciones.php';
 require_once __DIR__ . '/escaneos.php';
 require_once __DIR__ . '/reparto.php';
@@ -674,7 +674,7 @@ function nx_cabecera($titulo, $usuario = null) {
   $acceso = ['es' => '../es/acceso.html', 'en' => '../en/access.html', 'pt' => '../pt-br/acesso.html'][$l];
   echo '<!doctype html><html lang="' . $html . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
   echo '<meta name="robots" content="noindex, nofollow"><title>' . e($titulo) . ' — NEXBISSA</title>';
-  echo '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="area.css?v=20261216a"><script src="area.js?v=20261216a" defer></script><script src="../assets/chat.js?v=20261106b" defer></script></head><body>';
+  echo '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="area.css?v=20261217a"><script src="area.js?v=20261216a" defer></script><script src="../assets/chat.js?v=20261106b" defer></script></head><body>';
   echo '<header class="header"><div class="wrap"><a class="brand" href="' . ($usuario ? 'panel.php' : $acceso) . '" aria-label="NEXBISSA">';
   echo '<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><polygon points="18,82 31,82 43,18 30,18" fill="#FFFFFF"/><polygon points="30,18 44,18 66,82 52,82" fill="#FFFFFF"/><polygon points="56,82 69,82 81,18 68,18" fill="#4A86C5"/></svg>';
   echo '<span class="brand-name">NEXBISSA</span></a><div class="header-actions">';
@@ -685,8 +685,10 @@ function nx_cabecera($titulo, $usuario = null) {
     // Menú de administración: lo diario a la vista; el resto en «Más» (desplegable sin JavaScript, compatible con la CSP).
     $aqui = basename($_SERVER['SCRIPT_NAME'] ?? '');
     $ln = function ($href, $txt) use ($aqui) { return '<a href="' . $href . '"' . ($aqui === $href ? ' aria-current="page"' : '') . '>' . $txt . '</a>'; };
+    $na = nx_alerta_abiertas(); $nu = (int) $na['urgente'] + (int) $na['importante'];
+    $alertas = '<a href="alertas.php"' . ($aqui === 'alertas.php' ? ' aria-current="page"' : '') . '>Alertas' . ($nu ? ' <span class="ap-badge' . ($na['urgente'] ? ' ap-badge--urg' : '') . '">' . $nu . '</span>' : '') . '</a>';
     $mas = ['mercado.php' => 'Mercado', 'admin.php' => 'Administración', 'ayuda.php' => 'Cómo funciona', 'cuenta.php' => 'Mi cuenta'];
-    echo '<nav class="nav nav--admin">' . $ln('panel.php', 'Proyectos') . $ln('operaciones.php', 'Operaciones') . $ln('oportunidades.php', 'Oportunidades') . $ln('reuniones.php', 'Reuniones') . $ln('selecciones.php', 'Selecciones') . $nov
+    echo '<nav class="nav nav--admin">' . $ln('panel.php', 'Proyectos') . $ln('operaciones.php', 'Operaciones') . $ln('oportunidades.php', 'Oportunidades') . $ln('reuniones.php', 'Reuniones') . $ln('selecciones.php', 'Selecciones') . $nov . $alertas
       . '<details class="nav-mas"><summary' . (isset($mas[$aqui]) ? ' class="is-actual"' : '') . '>Más</summary><div class="nav-mas__lista">';
     foreach ($mas as $h => $t) echo $ln($h, $t);
     echo '</div></details></nav>';

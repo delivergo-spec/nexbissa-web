@@ -165,6 +165,8 @@ $asuntoCod = function_exists('mb_encode_mimeheader')
     : '=?UTF-8?B?' . base64_encode($asunto) . '?=';
 
 $enviado = @mail(DA_DESTINO, $asuntoCod, $cuerpo, implode("\r\n", $cabeceras), '-f' . DA_REMITENTE);
+// Centro de alertas: aviso a la persona encargada; los datos van solo en el correo (esta página no guarda datos en el servidor).
+try { require_once __DIR__ . '/privado/area/nucleo.php'; nx_alerta('importante', 'digital', 'Nueva consulta de Digital Assets', 'Consulta recibida desde el formulario de Digital Assets. Los datos están en el correo enviado a ' . DA_DESTINO . '.', ['texto_correo' => $cuerpo, 'excluir' => [DA_DESTINO]]); } catch (Throwable $e) { error_log('NEXBISSA alerta: ' . $e->getMessage()); }
 if (!$enviado) {
     da_volver($lang, 'envio');
 }
